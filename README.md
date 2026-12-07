@@ -1,5 +1,7 @@
 # Periscope
 
+> **Archived research project.** This repository is no longer maintained and is provided "as is", without warranty or support. It was part of a research project on CS2 radar and vision research tracks (simulation labs, optional real backends, pixel-only player outlining). **Alternatives:** [awpy](https://github.com/pnxenopoulos/awpy), [CS Demo Manager](https://cs-demo-manager.com/). See [Alternatives](#alternatives).
+
 Periscope is a set of four CS2 research projects with different threat models and licenses. They are research tools you build and configure yourself, and targeting a live, running game is in scope ([decision 0002](docs/decisions/0002-live-game-use-permitted.md)).
 
 | If you want to, ... | Start here | What you get | Status |
@@ -7,7 +9,7 @@ Periscope is a set of four CS2 research projects with different threat models an
 | see players on a map while the game runs | [`radar/`](radar/) | External radar with optional Windows real backends, a local web view and a relay | Usable on Windows with real backends enabled; everything defaults to simulation |
 | put outlines on visible players | [`vision/`](vision/) | Pixel-only capture and outline package with a CLI | Pre-alpha, CPU-first, HDMI second-device path is Windows-only |
 | use a phone camera as the sensor | [`lens/`](lens/) | Calibration, optical checks, USB target protocol and an Android source drop | Research stage; no end-to-end live product yet |
-| learn how external cheats and their counters work | [`anti-cheat/`](anti-cheat/) | Simulation-only red/blue lessons across five tiers | Maintained as a teaching lab |
+| learn how external cheats and their counters work | [`anti-cheat/`](anti-cheat/) | Simulation-only red/blue lessons across five tiers | Archived teaching lab |
 
 Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) before building anything. It maps the run paths, dependencies and CI.
 
@@ -67,7 +69,7 @@ Each tree has its own README with the full build and runtime notes.
 
 ## State of the project
 
-This is independent exploratory work developed alongside a day job. The anti-cheat lab runs on a simulated world. Radar's real backends are opt-in and default to off. Vision and Lens are pre-alpha. The documented experiments do not yet establish a polished live-game product.
+This repository is an archived research project: it was part of a research project on CS2 radar and vision research tracks (simulation labs, optional real backends, pixel-only player outlining). It is no longer maintained and is provided "as is". The anti-cheat lab runs on a simulated world. Radar's real backends are opt-in and default to off. Vision and Lens stopped at a pre-alpha state, and the documented experiments do not establish a polished live-game product. Review and test the code before any reuse. Responsibility for adapting it lies with you.
 
 Live game usage is in scope (see [decision 0002](docs/decisions/0002-live-game-use-permitted.md)); follow the usage notes in each tree. Pixel-based perception can miss or misidentify visible content. None of this guarantees accessibility or anti-cheat acceptance. You are responsible for capture, process access and platform rules.
 
@@ -107,6 +109,15 @@ python3 scripts/verify.py all
 | [radar/README.md](radar/README.md) · [radar/docs/INDEX.md](radar/docs/INDEX.md) | Radar build, offsets and backends |
 | [vision/README.md](vision/README.md) · [vision/docs/](vision/docs/) | Vision install and CLI |
 | [lens/README.md](lens/README.md) · [lens/docs/TOPOLOGY.md](lens/docs/TOPOLOGY.md) | Lens build, topology and output support |
+
+## Alternatives
+
+The tools below cover CS2 demo analysis. No maintained alternative is known for the radar, vision and lens tracks as of December 2026.
+
+| Project | What it is | Type | Link |
+|---|---|---|---|
+| awpy | Python library for parsing and analysing CS2 demos | open source | [GitHub](https://github.com/pnxenopoulos/awpy) |
+| CS Demo Manager | Desktop app to analyse CS2 demos | open source | [cs-demo-manager.com](https://cs-demo-manager.com/) |
 
 ## Licensing
 
