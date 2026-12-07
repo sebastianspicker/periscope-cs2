@@ -134,13 +134,19 @@ are enabled. It uses simulated entities and does not require a game process.
 
 `live_radar` defaults to the `auto` policy: it starts at full intel and lets the
 degrade ladder drop to hud-echo when blue risk rises, never relaxing back past
-hud-echo on its own. `--full` pins all-entity intel, `--strict-intel` pins
-hud-echo and fails closed on an unreadable spotted flag. `I` cycles the policy
-at runtime. `--max-fps N` caps the loop with hybrid sleep+spin pacing (0, the
-default, keeps the fuzzed 16/22 ms cadence); entity walks use bulk page reads
-with per-field fallback, publish into an event-diff entity cache (rendering
-consumes a torn-free snapshot), and the first successful walk runs a
-functional offsets validation logged as `[offsets] validation=...`.
+hud-echo on its own. Controls:
+
+- `--full` pins all-entity intel.
+- `--strict-intel` pins hud-echo and fails closed on an unreadable spotted flag.
+- `I` cycles the policy at runtime.
+- `--max-fps N` caps the loop with hybrid sleep+spin pacing (0, the default,
+  keeps the fuzzed 16/22 ms cadence).
+
+Entity walks use bulk page reads with per-field fallback and publish into an
+event-diff entity cache (rendering consumes a torn-free snapshot). The first
+successful walk runs a functional offsets validation logged as
+`[offsets] validation=...`.
+
 Posture, read shaping, and the degrade ladder: [../anti-cheat/docs/STEALTH-POSTURE.md](../anti-cheat/docs/STEALTH-POSTURE.md).
 
 The web radar service and the outbound relay (`relay/`) let a game PC with no

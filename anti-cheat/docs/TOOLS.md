@@ -62,9 +62,9 @@ the radar tree, so configure and build there.
 |------|------|
 | Source | `radar/apps/demos/gui_demo.cpp` |
 | Binary | `radar/build/dev/gui_demo` (multi-config generators: `radar/build/Release/gui_demo.exe`) |
+| Library | `real::gpu::gui` (`radar/adapters/real/gpu/gui.hpp` + `gui.cpp`) |
 
 Live CS2 radar with the same panel: `radar/build/dev/live_radar`.
-| Library | `real::gpu::gui` (`radar/adapters/real/gpu/gui.hpp` + `gui.cpp`) |
 
 ```bash
 cmake -S radar -B radar/build/dev -DLR_ENABLE_REAL_RPM=ON -DLR_ENABLE_REAL_SYSCALL=ON -DLR_ENABLE_REAL_GPU=ON

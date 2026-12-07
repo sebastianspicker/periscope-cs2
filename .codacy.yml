@@ -1,0 +1,7 @@
+---
+# Test code: assertions and fixtures, not shipped code.
+exclude_paths:
+  - "anti-cheat/tests/**"
+  - "lens/tests/**"
+  - "radar/tests/**"
+  - "vision/tests/**"

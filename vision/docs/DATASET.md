@@ -182,6 +182,18 @@ On success, `extract-frames` writes a `session.json` provenance sidecar beside t
 frames. The output directory must be empty before extraction (including no prior
 `session.json`) to prevent accidental overwrite.
 
+Cover:
+
+- small/distant players;
+- rapid camera motion and motion blur;
+- smoke, flash, shadows, low light, and bright sky;
+- crouch, jump, ladders, corners, doors, and partial bodies;
+- all maps, teams, agents, common skins, aspect ratios, and graphics presets;
+- player-free frames and visually similar negatives.
+
+Start with a diverse pilot, plot the learning curve, and expand where held-out errors are
+concentrated.
+
 `session.json` schema (version 1):
 
 | Field | Description |
@@ -210,18 +222,6 @@ frames. The output directory must be empty before extraction (including no prior
 Load/validate with `SessionProvenance.load` / `SessionProvenance.from_mapping` in
 `cs2_vision_access.frames`. This staging sidecar is distinct from the dataset-level
 `sessions.json` used by `audit-dataset`.
-
-Cover:
-
-- small/distant players;
-- rapid camera motion and motion blur;
-- smoke, flash, shadows, low light, and bright sky;
-- crouch, jump, ladders, corners, doors, and partial bodies;
-- all maps, teams, agents, common skins, aspect ratios, and graphics presets;
-- player-free frames and visually similar negatives.
-
-Start with a diverse pilot, plot the learning curve, and expand where held-out errors are
-concentrated.
 
 ## Box-to-mask bootstrap
 

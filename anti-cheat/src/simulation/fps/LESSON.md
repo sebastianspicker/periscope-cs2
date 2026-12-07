@@ -53,10 +53,10 @@ keeps entity and bomb-state reads meaningful after a wipe.
 ### lab_bridge still maps players to World
 
 `lab_bridge` does not simulate bullets or netcode. It maps Scenario players into
-EntitySnapshot lists and into sim::World entity bytes so red strategies that need
-entities (T0 CheatClient, T2 KernelRadar, T4 DmaRadar) plant or consume lab
-entity bytes via World.plant_lab_entities and RPM/IOCTL/DMA backends. fps_demo
-visualizes the advantage of reading more than interest fog allows.
+EntitySnapshot lists and into sim::World entity bytes. Red strategies that need
+entities (T0 CheatClient, T2 KernelRadar, T4 DmaRadar) plant or consume those
+bytes via World.plant_lab_entities and the RPM/IOCTL/DMA backends. fps_demo visualizes the
+advantage of reading more than interest fog allows.
 
 ## RED interest
 
